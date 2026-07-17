@@ -1,0 +1,17 @@
+# Datasets and generated outputs — never commit large imaging data
+tests/data/exemplar-001/
+tests/data/*/*.ome.tif
+tests/data/golden/*.ome.tif
+!tests/data/golden/*.shifts.json
+
+__pycache__/
+*.pyc
+.venv/
+tmp/
+
+# nextflow scratch from scripts/fetch_exemplar.sh
+work/
+.nextflow/
+.nextflow.log*
+
+.DS_Store

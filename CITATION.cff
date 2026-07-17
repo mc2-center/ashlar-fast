@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the original ASHLAR tool and this rewrite."
+title: "ashlar-fast"
+version: "0.0.0-dev"
+license: MIT
+repository-code: "https://github.com/mc2-center/ashlar-fast"
+abstract: >-
+  An accelerated, drop-in-compatible reimplementation of ASHLAR, the
+  stitching and registration step of nf-core/mcmicro. Parallelizes and
+  GPU-accelerates the phase-correlation hot path while preserving ASHLAR's
+  sub-pixel alignment accuracy and OME-TIFF output.
+authors:
+  - name: "ashlar-fast contributors"
+references:
+  - type: article
+    title: "Stitching and registering highly multiplexed whole-slide images of tissues and tumors using ASHLAR"
+    authors:
+      - family-names: "Muhlich"
+        given-names: "Jeremy L."
+      - family-names: "Chen"
+        given-names: "Yu-An"
+      - family-names: "Yapp"
+        given-names: "Clarence"
+      - family-names: "Russell"
+        given-names: "Douglas"
+      - family-names: "Sorger"
+        given-names: "Peter K."
+    doi: "10.1093/bioinformatics/btac544"
+    year: 2022
+    journal: "Bioinformatics"
+    volume: 38
+    issue: 19
+    start: 4613
+    end: 4621
+    notes: "Original ASHLAR tool. Rewrite tracks upstream v1.20.0."

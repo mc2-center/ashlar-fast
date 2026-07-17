@@ -1,0 +1,48 @@
+# Lazarus integration contract for the pinned ASHLAR reference.
+# https://doctordean.github.io/lazarus/  — "make the dead/slow thing run again,
+# emit an identical contract, give back upstream."
+#
+# ASHLAR is not dead, but Lazarus's resurrection flow gives us exactly what
+# Phase 0 needs: a commit-era-pinned, containerized, self-verifying baseline.
+name: ashlar-reference
+version: "1.20.0"
+source:
+  repo: https://github.com/labsyspharm/ashlar
+  paper_doi: 10.1093/bioinformatics/btac544
+  license: MIT
+  era: "2026-04-22 · Python 3.12 · pyjnius/BioFormats 8.5.0 · CPU · single-threaded"
+
+image:
+  dockerfile: ./Dockerfile
+  # `lazarus pin --date 2026-04-22 ashlar numpy scipy scikit-image tifffile zarr`
+  # reconstructs the commit-era dependency universe if the plain pin drifts.
+
+inputs:
+  imgs:
+    type: file+           # one OME-TIFF / tile set per cycle
+    cli: "$INPUT"
+  maximum_shift:
+    type: float
+    default: 30           # nf-core/mcmicro default (ext.args = "--maximum-shift 30")
+
+outputs:
+  mosaic:
+    type: file            # pyramidal OME-TIFF
+    path: "$OUTDIR/mosaic.ome.tif"
+  shifts:
+    type: file            # alignment shift dump (equivalence-harness schema)
+    path: "$OUTDIR/mosaic.shifts.json"
+
+entrypoint: >
+  python /opt/reference/run_reference.py $INPUT -m $maximum_shift -o $OUTDIR/mosaic.ome.tif
+
+# Falsifiable sanity check (Lazarus Scout style): reproduce the ASHLAR CI run on
+# exemplar-001 and require a non-empty pyramidal OME-TIFF + a shift dump whose
+# tile count equals the tile grid.
+smoke_test:
+  dataset: exemplar-001
+  fetch: ../scripts/fetch_exemplar.sh
+  assert:
+    - "mosaic.ome.tif exists and is a valid pyramidal OME-TIFF"
+    - "mosaic.shifts.json edge_positions count == number of tiles"
+  certificate: REPRODUCE.md
