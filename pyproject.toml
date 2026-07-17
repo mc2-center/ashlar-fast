@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ashlar-fast"
-version = "0.0.0.dev0"
-description = "Accelerated, drop-in reimplementation of ASHLAR's stitching/registration hot path"
+version = "0.1.0"
+description = "Parallel, drop-in acceleration of ASHLAR's stitching/registration hot path"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -15,9 +15,14 @@ dependencies = [
     "ashlar==1.20.0",
     "tifffile>=2023.3.15",
     "joblib>=1.3",
+    "threadpoolctl>=3",
     "numpy>=1.18.1",
     "networkx>=2.4",
 ]
+
+[project.urls]
+Homepage = "https://github.com/mc2-center/ashlar-fast"
+Source = "https://github.com/mc2-center/ashlar-fast"
 
 [project.scripts]
 ashlar-fast = "ashlar_fast.run:main"
