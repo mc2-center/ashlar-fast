@@ -53,6 +53,9 @@ pip install .            # provides the `ashlar-fast` console script
 ashlar-fast --help
 ```
 
+Image details and the planned migration to the nf-core registry are in
+[`docs/containers.md`](./docs/containers.md).
+
 ## Usage (drop-in)
 
 `ashlar-fast` mirrors ASHLAR's command-line interface flag-for-flag for the
